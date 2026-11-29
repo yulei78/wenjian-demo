@@ -167,7 +167,7 @@ if(t.dataset.historyQuery){$('#search').value=t.dataset.historyQuery;setView('se
 if(t.id==='clear-search-history'){searchHistory=[];persist();renderSearchHistory();return}
 if(t.id==='clear-browsing'){browsingHistory=[];lastRecordedWriter=null;persist();renderFeed();renderMine();return}
 if(t.id==='refresh-feed'){feedRound++;renderFeed();return}
-if(t.id==='recommendation-info'){openModal('发现页推荐依据',`<h2>从你读过的文字，找到更多可能</h2><p>${appSettings.personalized?'个性化推荐已开启。':'个性化推荐已关闭，以下记录不参与推荐。'}</p><p>本机已有记录：浏览过 ${browsingHistory.length} 位文手、收藏 ${saved.size} 位文手、${requests.length} 条模拟约稿意向。</p><p>本版按这些文手的自由介绍寻找相近表达，穿插新入驻文手；没有真实购买记录，也没有把示例当作你的购买。</p><p class="subtle">记录仅保存在当前浏览器，可在“我的”查看和清理。这里是本机规则推荐演示，尚未验证推荐效果。</p>`);return}
+if(t.id==='recommendation-info'){openModal('发现页推荐依据',`<h2>从你读过的文字，找到更多可能</h2><p>${appSettings.personalized?'个性化推荐已开启。':'个性化推荐已关闭，以下记录不参与推荐。'}</p><p>本机已有记录：浏览过 ${browsingHistory.length} 个橱窗、收藏 ${saved.size} 个橱窗、${requests.length} 条模拟约稿意向。</p><p>本版按这些文手的自由介绍寻找相近表达，穿插新入驻文手；没有真实购买记录，也没有把示例当作你的购买。</p><p class="subtle">记录仅保存在当前浏览器，可在“我的”查看和清理。这里是本机规则推荐演示，尚未验证推荐效果。</p>`);return}
 if(['mine-publish','publish-another'].includes(t.id)){publishChooser();return}
 if(t.dataset.save){const id=t.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);persist();render();if($('#modal').open&&$('#dialog-kicker').textContent.startsWith('文手主页'))profile(id);toast(saved.has(id)?'已收藏这位文手':'已取消收藏')}
 if(t.dataset.profile){profileDemandContext=t.dataset.profileDemand||null;profile(t.dataset.profile)}
