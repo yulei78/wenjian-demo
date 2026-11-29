@@ -29,6 +29,7 @@ function migrateCommunity(){
  for(const p of seedMembers())if(!member(p.id))memberProfiles.push(p);
  const legacy=writers.find(w=>w.id.startsWith('local-'));
  if(!myMember())memberProfiles.push({id:meId,name:legacy?.name||'',bio:legacy?.sign||'',onlineHours:'',showActivity:false,lastActiveAt:null});
+ if(legacy&&myMember()&&!myMember().name){myMember().name=legacy.name||'';myMember().bio=myMember().bio||legacy.sign||''}
  for(const p of memberProfiles)if(p.isNew===undefined)p.isNew=p.id===meId?(writers.some(w=>w.id.startsWith('local-'))?writers.some(w=>w.id.startsWith('local-')&&w.isNew):true):seedWriters.some(w=>'member-'+w.id===p.id&&w.isNew);
  for(const w of writers){if(w.id.startsWith('local-')&&!w.legacyName)w.legacyName=w.name;w.ownerId=w.ownerId||(w.id.startsWith('local-')?meId:'member-'+w.id);w.title=w.title||'文字约稿与例文';if(!w.id.startsWith('local-')&&w.title==='文字约稿与例文')w.title=({w1:'日常片段与重逢书信',w2:'奇幻世界观与人物小传',w3:'轻快日常与关系短篇',w4:'人物心理与生活叙事',w5:'悬疑短篇与氛围故事',w6:'古风书信与离别重逢'})[w.id]||w.title;w.service=w.service||'文字创作';w.priceUnit=w.priceUnit||'千字'}
  for(const d of demands){d.ownerId=d.ownerId||(d.mine?meId:'member-'+d.id);d.characterIds=Array.isArray(d.characterIds)?d.characterIds:[]}
@@ -41,7 +42,7 @@ function syncIdentityNames(){
  for(const t of conversations){const w=writers.find(w=>w.id===t.writerId),d=demands.find(d=>d.id===t.demandId);if(w)t.writerName=ownerOf(w).name;t.clientName=d?member(d.ownerId)?.name||d.author:myMember()?.name||'单主演示'}
 }
 persist=function(){
- try{localStorage.setItem('wenjian-demo-v1',JSON.stringify({writers:writers.filter(w=>w.id.startsWith('local-')),saved:[...saved],requests,feedbacks,reviews:localReviews,browsingHistory,searchHistory,ocrPreference,demandEpoch,demands,conversations,settings:appSettings,communityVersion:6,memberProfiles,characterCards,offerComments,cooperationReviews}));return true}
+ try{localStorage.setItem('wenjian-demo-v6',JSON.stringify({writers:writers.filter(w=>w.id.startsWith('local-')),saved:[...saved],requests,feedbacks,reviews:localReviews,browsingHistory,searchHistory,ocrPreference,demandEpoch,demands,conversations,settings:appSettings,communityVersion:6,memberProfiles,characterCards,offerComments,cooperationReviews}));return true}
  catch{toast('本机存储空间不足或不可用，本次内容尚未保存。请保留页面并重试。');return false}
 };
 
@@ -246,6 +247,6 @@ reset=function(){$('#pricing-scope').value='all';oldReset()};
 $('#pricing-scope').onchange=render;$('#reset').onclick=$('#empty-reset').onclick=reset;
 $('#compare-open').onclick=()=>showCompare();
 const oldClearData=$('#clear-data').onclick;
-$('#clear-data').onclick=()=>{oldClearData();const confirm=$('#confirm-clear').onclick;$('#confirm-clear').onclick=async()=>{characterCards=[];offerComments=[];cooperationReviews=[];memberProfiles=[];characterQuery='';pendingIdentityAction=null;await confirm();migrateCommunity();persist();render()}};
+$('#clear-data').onclick=()=>{oldClearData();const confirm=$('#confirm-clear').onclick;$('#confirm-clear').onclick=async()=>{characterCards=[];offerComments=[];cooperationReviews=[];memberProfiles=[];characterQuery='';pendingIdentityAction=null;await confirm();try{localStorage.removeItem('wenjian-demo-v1')}catch{}migrateCommunity();persist();render()}};
 
 migrateCommunity();mineSection='profile';render();loadImages();persist();
