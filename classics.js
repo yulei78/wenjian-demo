@@ -77,3 +77,6 @@ const classicSamples = {
     }
   ]
 };
+
+// Brief original-language opening rendered into Chinese for the demo.
+classicSamples.w7=[{title:"例文",work:"潮骚",author:"三岛由纪夫",sourceUrl:"https://www.shinchosha.co.jp/nami/tachiyomi/20171128_2.html",text:"歌岛是一座人口一千四百、周长不足一里的小岛。"}];
