@@ -34,9 +34,9 @@ const headings = {w1:'归途',w2:'夏夜',w3:'人间片段',w4:'告别',w5:'月�
         ctx.fillStyle='#536e79';ctx.font='44px "Songti SC",serif';ctx.textAlign='center';ctx.fillText(heading,480,300);
         ctx.textAlign='left';ctx.fillStyle='#444';ctx.font=`${font}px "Songti SC","Noto Serif CJK SC",serif`;
         lines.forEach((line,i)=>ctx.fillText(line,padding,390+i*lineHeight));
-        return canvas.toDataURL('image/png').split(',')[1];
+        return canvas.toDataURL('image/webp',0.86).split(',')[1];
       },{text:items[index].text,heading:headings[id]||'例文'});
-      fs.writeFileSync(path.join(destination,`${id}-${index}.png`),Buffer.from(data,'base64'));
+      fs.writeFileSync(path.join(destination,`${id}-${index}.webp`),Buffer.from(data,'base64'));
     }
     console.log('Rendered',Object.values(samples).reduce((sum,items)=>sum+items.length,0),'long-image placeholders.');
   } finally {await browser.close();}

@@ -17,6 +17,8 @@
 
 验证：`node scripts/check-ui.cjs`，或服务启动后 `node scripts/check-ui.cjs --http`。脚本使用隔离的无界面浏览器，覆盖搜索／排序、图片详情／评价／咨询、身份与菜单、320/390/1440 视口、上传刷新保存、旧数据及通知；不会读取用户真实 Chrome 资料。需要 Playwright 与 Chrome，路径可用 `PLAYWRIGHT_MODULE`、`CHROME_PATH` 指定。
 
+内置长图网页使用 WebP，原 PNG 保留；用户上传原图不压缩或改写。
+
 重新生成内置长图：`node scripts/render-sample-images.cjs`。此脚本仅生成打包的文字占位图片，不处理用户上传原图。发布时携带 `app-shell.js`、`app-shell.css` 和整个 `assets/samples/`。
 
 以下为线上旧版本说明，供追溯。

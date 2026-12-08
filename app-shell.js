@@ -161,7 +161,7 @@ offerForm=function(id=null){
   form.querySelector('.form-grid').insertAdjacentHTML('beforeend',`<label class="field wide">价格表（选填）<textarea name="priceTable" maxlength="6000" placeholder="每行一项：项目｜价格｜单位｜说明，例如：短篇｜¥xx｜千字｜具体篇幅先沟通">${esc((w?.priceRows||[]).map(r=>[r.item,r.price,r.unit,r.note].join('｜')).join('\n'))}</textarea><small>留空时使用起价和计价单位生成基础价格表。</small></label>`);
 };
 
-function demoImage(w,index){return w.demo?`assets/samples/${w.id}-${index}.png`:null}
+function demoImage(w,index){return w.demo?`assets/samples/${w.id}-${index}.webp`:null}
 const textImageUrls=new Map();
 function textAsImage(w,index){
   const item=w.samples?.[index];if(!item)return null;
